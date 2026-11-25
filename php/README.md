@@ -25,6 +25,6 @@ The Vanilla PHP starter uses SQLite and CLI initialization. The Laravel recipe u
 
 ## Versioning and distribution
 
-This component is versioned independently in [VERSION](VERSION). The separated core is proposed as 0.2.0, because removing the optional modules is a breaking change from the published [PHP Seed 0.1.0](https://github.com/Trawis/php-seed/releases/tag/v0.1.0) release, which stays unchanged. The intended distribution is the versioned source archive `php-seed-v<version>-core.zip` with its SHA-256 sidecar, verified with `sha256sum -c`. No release is published and CI does not publish automatically.
+This component is versioned independently in [VERSION](VERSION). The separated core is proposed as 0.2.0, because removing the optional modules is a breaking change from the earlier PHP Seed 0.1.0 package, which bundled the core with the optional modules and stays unchanged. The intended distribution is the versioned source archive `php-seed-v<version>-core.zip` with its SHA-256 sidecar, verified with `sha256sum -c`. No release is published and CI does not publish automatically.
 
 For shared-hosting applications, see the [verified browser installer reference contract](docs/INSTALLER-CONTRACT.md). This contract is not implemented by the current CLI starter.
