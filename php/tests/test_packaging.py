@@ -33,7 +33,8 @@ class PackagingTests(unittest.TestCase):
                 result = self.build(*args)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 archive = Path(result.stdout.strip())
-                self.assertTrue(archive.name.endswith("-core.zip"))
+                version = (self.root / "VERSION").read_text().strip()
+                self.assertEqual(archive.name, f"php-seed-v{version}-core.zip")
                 self.assertEqual(archive.with_suffix(".zip.sha256").read_text().split()[0],
                                  hashlib.sha256(archive.read_bytes()).hexdigest())
                 with zipfile.ZipFile(archive) as pack:
@@ -46,13 +47,22 @@ class PackagingTests(unittest.TestCase):
                     self.assertFalse(any("/var/" in name or "/vendor/" in name for name in pack.namelist()))
                     self.assertFalse(any(name.startswith(("modules/", "installer/")) for name in pack.namelist()))
                     manifest = json.loads(pack.read("modules.json"))
+                    self.assertEqual(manifest["version"], version)
+                    self.assertEqual(pack.read("VERSION").decode().strip(), version)
                     self.assertEqual(manifest["modules"], [])
                     self.assertEqual(manifest["composer"], {})
+
+    def test_version_is_not_published_combined_release(self):
+        # PHP Seed 0.1.0 was published with the optional modules included and is
+        # immutable; the separated core pack must never reuse that version.
+        version = (ROOT / "VERSION").read_text().strip()
+        self.assertRegex(version, r"^\d+\.\d+\.\d+$")
+        self.assertNotEqual(version, "0.1.0")
 
     def test_plugin_selection_is_rejected(self):
         result = self.build("--modules", "smtp,pwa")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("php-plugins", result.stderr)
+        self.assertIn("project-plugins", result.stderr)
         self.assertFalse((self.root / "dist").exists())
 
 

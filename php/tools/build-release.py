@@ -7,9 +7,9 @@ import re
 import zipfile
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--modules",default="none",help="Only 'none' is supported; use php-plugins for optional modules")
+parser.add_argument("--modules",default="none",help="Only 'none' is supported; use Project Plugins (project-plugins/php) for optional modules")
 args=parser.parse_args()
-if args.modules!="none": parser.error("Optional modules moved to php-plugins")
+if args.modules!="none": parser.error("Optional modules moved to Project Plugins (project-plugins/php)")
 version=(root/"VERSION").read_text().strip()
 if not re.fullmatch(r"\d+\.\d+\.\d+",version): raise SystemExit("Invalid version")
 out=root/"dist"
