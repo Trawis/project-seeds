@@ -1,0 +1,7 @@
+/dist/
+/vendor/
+.env
+__pycache__/
+*.pyc
+/templates/vanilla/var/
+/templates/vanilla/auth/

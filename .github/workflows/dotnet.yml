@@ -1,0 +1,59 @@
+name: .NET starters
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Console and library
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet build dotnet/templates/console/ConsoleApp -c Release
+          test "$(dotnet run --no-build -c Release --project dotnet/templates/console/ConsoleApp -- Ada)" = "Hello, Ada!"
+          rc=0
+          dotnet run --no-build -c Release --project dotnet/templates/console/ConsoleApp -- " " || rc=$?
+          test "$rc" -eq 2
+          dotnet build dotnet/templates/library/Library.Smoke -c Release
+          dotnet run --no-build -c Release --project dotnet/templates/library/Library.Smoke
+      - name: Publish and probe API
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet publish dotnet/templates/webapi/WebApi -c Release -o "$RUNNER_TEMP/webapi"
+          cd "$RUNNER_TEMP/webapi"
+          dotnet WebApi.dll --urls http://127.0.0.1:5080 > "$RUNNER_TEMP/api.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS --max-time 2 http://127.0.0.1:5080/health; then break; fi
+            sleep 1
+          done
+          test "$(curl -fsS --max-time 5 http://127.0.0.1:5080/health)" = "Healthy"
+          test "$(curl -fsS --max-time 5 http://127.0.0.1:5080/api/status)" = '{"status":"ok"}'
+      - name: Check whitespace
+        if: github.event_name == 'pull_request'
+        run: git diff --check HEAD^1 HEAD
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build dotnet/templates/winforms/Desktop -c Release
