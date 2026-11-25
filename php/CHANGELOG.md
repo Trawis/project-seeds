@@ -4,7 +4,7 @@
 
 Proposed version for the separated core pack. Not published; publication requires separate approval.
 
-- Document the common browser installation and upgrade contract verified against MojDoktor and RasporedVoznji; retain the CLI-only starter boundary.
+- Document a reference browser installation and upgrade contract for consuming applications; retain the CLI-only starter boundary.
 
 - Validate the core pack on PHP 8.2 and 8.4 and generate the native Laravel skeleton in CI. No automatic release publishing.
 

@@ -1,6 +1,6 @@
 # .NET Seed
 
-Independently usable .NET 10 LTS starters. Each template is a source starting point, not a runtime dependency on this repository. Inspired by the platform choices in ICSoft.Office, DbcExplorer and RiskAware; no application-specific code or configuration is imported.
+Independently usable .NET 10 LTS starters. Each template is a source starting point, not a runtime dependency on this repository.
 
 | Template | Purpose |
 |---|---|
