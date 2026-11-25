@@ -1,6 +1,6 @@
 # Web Seed
 
-Small web starting points for the technologies already used in the portfolio: plain web, TypeScript, React, Angular and Next.js. No mandatory framework, theme or runtime connection to the seed.
+Small web starting points for common front-end stacks: plain web, TypeScript, React, Angular and Next.js. No mandatory framework, theme or runtime connection to the seed.
 
 | Starter | Starting point |
 |---|---|

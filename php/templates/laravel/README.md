@@ -1,6 +1,6 @@
 # Laravel starter
 
-Use Laravel's native project skeleton, not a copy of MojDoktor or a second framework. For new projects choose Laravel 13 (PHP 8.3+; PHP 8.4 recommended). The existing core helpers remain PHP 8.2-compatible. The older Laravel 12 line is not the default for new applications.
+Use Laravel's native project skeleton, not a copy of an existing application or a second framework. For new projects choose Laravel 13 (PHP 8.3+; PHP 8.4 recommended). The existing core helpers remain PHP 8.2-compatible. The older Laravel 12 line is not the default for new applications.
 
 At development time, in a new parent directory:
 
