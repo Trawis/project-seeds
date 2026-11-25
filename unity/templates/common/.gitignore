@@ -1,0 +1,35 @@
+# Generated Unity files
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+.utmp/
+
+# Generated IDE and OS files
+.vs/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.userprefs
+*.DotSettings.user
+*.pidb
+*.pdb
+*.mdb
+.DS_Store
+Thumbs.db
+*.log
+
+# Local Unity activation and crash reports
+*.alf
+*.ulf
+sysinfo.txt
+mono_crash.*
+
+# Keep Assets, .meta files, Packages (including package lock) and ProjectSettings.

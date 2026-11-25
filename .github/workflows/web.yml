@@ -1,0 +1,83 @@
+name: Validate web starters
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.x'
+      - name: Validate static source
+        working-directory: web
+        run: |
+          node --check templates/static/app.js
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class References(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.paths = set()
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if (tag, key) in {("link", "href"), ("script", "src")}:
+                          self.paths.add(value)
+          root = Path("templates/static")
+          parser = References()
+          parser.feed((root / "index.html").read_text(encoding="utf-8"))
+          assert parser.paths == {"style.css", "app.js"}
+          assert all((root / name).is_file() for name in parser.paths)
+          PY
+      - name: Check whitespace
+        if: github.event_name == 'pull_request'
+        run: git diff --check HEAD^1 HEAD
+  framework:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        starter: [typescript, react, angular, nextjs]
+    env:
+      CI: 'true'
+      NG_CLI_ANALYTICS: 'false'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.x'
+      - name: Generate and build from native recipe
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          case "${{ matrix.starter }}" in
+            typescript) npm exec --yes --package=create-vite@8.0.0 -- create-vite starter-app --template vanilla-ts --no-interactive ;;
+            react) npm exec --yes --package=create-vite@8.0.0 -- create-vite starter-app --template react-ts --no-interactive ;;
+            angular) npm exec --yes --package=@angular/cli@22.3.0 -- ng new starter-app --standalone --routing --style=scss --strict --skip-git --skip-install --package-manager=npm --defaults --interactive=false ;;
+            nextjs) npm exec --yes --package=create-next-app@16.4.6 -- create-next-app starter-app --ts --app --no-tailwind --no-eslint --no-src-dir --use-npm --skip-install --disable-git --empty --yes ;;
+            *) exit 2 ;;
+          esac
+          cd starter-app
+          npm install --no-audit --no-fund
+          test -s package-lock.json
+          npm ci --no-audit --no-fund
+          npm run build
+          case "${{ matrix.starter }}" in
+            typescript|react) test -s dist/index.html ;;
+            angular) test -d dist/starter-app/browser ;;
+            nextjs) test -s .next/BUILD_ID ;;
+          esac
