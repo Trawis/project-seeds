@@ -1,6 +1,3 @@
-# Repository-only editor configuration for repo-seed itself.
-# Targets receive docs/templates/editorconfig.template via scaffolding instead.
-
 root = true
 
 [*]
