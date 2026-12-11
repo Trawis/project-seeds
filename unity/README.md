@@ -11,5 +11,3 @@ A small native Unity project bootstrap for new Unity games and apps. The initial
 The editor creates the actual scenes, assets, package lock and settings. This repository does not duplicate Unity Hub templates or ship assets, gameplay, packages or private configuration from other projects. Select a render pipeline and target platforms for each game, not globally. Apply the shared overlay to a new project only; reconcile existing files instead of overwriting them. Apply [Repo Seed](https://github.com/Trawis/repo-seed) separately with profile game and csharp,unity conventions in the created game.
 
 See [local validation](docs/VALIDATION.md). The seed CI checks Git ignore behavior and repository changes without a Unity editor. Editor import, Play Mode, Edit Mode and player builds are not validated here; a licensed Unity environment is required.
-
-The inherited Repo Seed Pack 6.0.3 release is unrelated to Unity Seed. It remains in release history pending separate cleanup; the old pack implementation is removed from the source tree.

@@ -28,7 +28,7 @@ Recommended browser acceptance checks: viewport widths 1280, 390 and 320; hidden
 - PHP Seed: this reference contract and the application starters.
 - PHP Plugins: optional SMTP/PWA/Push module validation and implementation. A consumer may use its native framework's mail adapter.
 - Consuming application: database and migrations, setup state machine, bootstrap/upgrade authorization, public routes, local configuration, session policy, business logic and feature availability.
-- ZIP integrity: a generic verifier such as `verify_zip.py` in [Tools](https://github.com/Trawis/tools/tree/main/dev) can check archives and checksums; expected files, version, BUILD_ID and release policy stay with the consuming application.
+- ZIP integrity: a generic verifier such as `verify_zip.py` in [Tools](https://github.com/Trawis/project-tools/tree/main/dev) can check archives and checksums; expected files, version, BUILD_ID and release policy stay with the consuming application.
 
 ## Limitations
 
