@@ -2,6 +2,9 @@
 
 Small, independently usable application starters and native framework recipes. Copy one directory to start a new project. Nothing here is a runtime dependency of the projects you create, and there is no shared framework.
 
+See the [ecosystem architecture and compatibility contract](https://github.com/Trawis/repo-seed/blob/main/docs/project/architecture.md)
+for the boundaries between Repo Seed, Project Seeds, Project Plugins, and Project Tools.
+
 ## When to use it
 
 Use a seed when you want a minimal, validated starting point that follows each platform's native tooling, such as Composer, Vite, the Angular CLI, create-next-app, Unity Hub or the .NET SDK, instead of a custom generator. If you need a full application framework, use that framework's own starter instead.
