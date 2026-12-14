@@ -18,5 +18,3 @@ Use [Repo Seed](https://github.com/Trawis/repo-seed) separately to install proje
 ## Scope
 
 A small CLI also works as a starting point for scripts. Additional package/library or application templates are deferred until there is a concrete need. No project generator, mandatory plugin loader or runtime download is introduced.
-
-The inherited Repo Seed Pack 6.0.3 release is unrelated to Python Seed and is not a Python application template. Its removal and the first Python Seed release are separate decisions.
