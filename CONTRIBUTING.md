@@ -6,4 +6,12 @@
 4. Run that component's validation (listed in `.agents/project.md`) and report anything not run, such as checks that need an SDK, editor or privileged host.
 5. Do not add publishing, release or deployment automation without explicit owner approval.
 
+## Adding or changing a starter
+
+- [ ] The starter's README states the supported runtime and tool versions, setup or generation steps, validation commands and what is not validated.
+- [ ] The technology's workflow builds or smoke-tests the starter, or the README explains why it cannot (for example, a licensed editor is needed).
+- [ ] The validation table in the top-level [README](README.md#validation) lists the starter, its CI job and its limits.
+- [ ] Generator recipes pin the generator version; generated projects are not committed here.
+- [ ] The component's `CHANGELOG.md` is updated.
+
 Agent guidance comes from [Repo Seed](https://github.com/Trawis/repo-seed) and is managed by `scripts/sync-docs.py`. Do not hand-edit managed files or `.repo-seed-state.json`; change project facts in `.agents/project.md` or a scoped `AGENTS.md`.
