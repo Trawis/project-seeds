@@ -29,7 +29,20 @@ Starters contain no credentials, production endpoints or deployment configuratio
 
 ## Validation
 
-Each technology has a read-only workflow in [.github/workflows](.github/workflows/) (`php.yml`, `python.yml`, `unity.yml`, `web.yml`, `dotnet.yml`) that runs on pull requests and on `main`. CI does not run the Unity editor or interactive desktop tests. Each starter's README states what is and is not validated.
+Every starter's README states its runtime, setup or generation steps and validation commands. Each technology has a read-only workflow in [.github/workflows](.github/workflows/) that runs on pull requests and on `main`. Checks fit each technology, so they differ: a build, a smoke run, generated-project tests or file checks.
+
+| Starter | Runtime | CI job | What CI proves | Not validated |
+|---|---|---|---|---|
+| [PHP core and Vanilla](php/templates/vanilla/) | PHP 8.2, 8.4 | `php.yml` / `build` | PHP lint, smoke test, pack builder tests, core pack build and checksum | Browser login flow, production web server |
+| [Laravel](php/templates/laravel/) | PHP 8.4, Composer | `php.yml` / `laravel` | Native Laravel 13 skeleton generates with a lockfile and its tests pass | Application code, database, deployment |
+| [Python CLI](python/templates/cli/) | Python 3.14, Linux and Windows | `python.yml` / `validate` | `--help`, a sample run, unit tests, compilation | Other Python versions |
+| [Unity 2D](unity/templates/2d/), [3D](unity/templates/3d/) | Unity 6.3 (not in CI) | none | Not automated: a licensed Unity editor is required. Follow [validation](unity/docs/VALIDATION.md) by hand | Editor import, Play Mode, Edit Mode, player builds |
+| [Unity overlay](unity/templates/common/) | Python, Git | `unity.yml` / `validate` | The ignore rules exclude caches and keep source and locks in a disposable repository | n/a |
+| [Static web](web/templates/static/) | Any browser | `web.yml` / `static` | JavaScript syntax, and that the stylesheet and script the HTML links exist | Rendering in browsers |
+| [TypeScript](web/templates/typescript/), [React](web/templates/react/), [Angular](web/templates/angular/), [Next.js](web/templates/nextjs/) | Node 24 LTS | `web.yml` / `framework` | The pinned generator runs in a clean directory, `npm ci` and `npm run build` succeed | Dependency versions resolved on other dates, hosting |
+| [.NET Console](dotnet/templates/console/), [Library](dotnet/templates/library/) | .NET 10 SDK | `dotnet.yml` / `portable` | Release build, sample output and exit code, library smoke run | Unit-test framework (none is included) |
+| [.NET Web API](dotnet/templates/webapi/) | .NET 10 SDK | `dotnet.yml` / `portable` | Publish, then `/health` and `/api/status` on loopback | TLS, authentication, storage |
+| [.NET WinForms](dotnet/templates/winforms/) | .NET 10 SDK, Windows | `dotnet.yml` / `desktop` | Release build on Windows | Interactive desktop testing |
 
 ## Versions and distribution
 
