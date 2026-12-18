@@ -40,7 +40,7 @@ jobs:
           name: php-seed-package
           path: php/dist/*
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 1
   laravel:
     runs-on: ubuntu-latest
     timeout-minutes: 15
